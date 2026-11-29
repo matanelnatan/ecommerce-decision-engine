@@ -1,0 +1,33 @@
+# Risk-Adjusted E-Commerce Fulfillment Decision Engine
+
+An end-to-end, leakage-free Machine Learning & Unit-Economics Decision System built on 2.1M+ Amazon Appliances reviews (2000-2023).
+Predicts calibrated post-purchase defect risk and selects the EV-optimal fulfillment action (APPROVE, MITIGATE, or BLOCK) under QA capacity and customer churn constraints.
+
+## Key Results (2023 Blind Test - 123,208 Orders | $8.57M GMV)
+
+| Policy | Net Profit ($) | Lift vs. Approve-All | GMV Retained | Fulfilled Defect Rate |
+| :--- | ---: | ---: | ---: | ---: |
+| **Approve-All (Status Quo)** | $168,866 | $0 | 100.0% | 21.46% |
+| **Heuristic Prior Cutoff** | $570,172 | +$401,307 | 66.4% | 16.28% |
+| **Flat ML Probability Cutoff** | $643,528 | +$474,663 | 66.9% | 16.48% |
+| **EV-Optimal 2-Tier** | **$659,280** | **+$490,415** *(95% CI: +$447K..+$533K)* | 66.8% | **14.85%** |
+| **Hardened EV 3-Tier (10% QA Cap + Churn)** | **$789,060** | **+$620,194** *(95.6% of uncapped max)* | **79.7%** | 16.42% |
+
+## Highlights
+- **Strict Point-in-Time Causality:** 37 causal features in DuckDB using strictly past timestamps (review_ts < t).
+- **Calibration Under Drift:** Platt calibration achieved ECE = 0.0039 (ROC-AUC = 0.7127, PR-AUC = 0.4205) on blind 2023 orders despite base-rate drift (14.2% to 21.5%).
+- **Operational Realism:** Scaled QA costs ($2.50 + 2% price), 5% LTV churn penalty on false blocks, and greedy marginal-EV QA allocation under a 10% warehouse cap.
+- **Zero Training-Serving Skew:** Verified by automated pytest assertions (max diff < 1e-5).
+
+## Architecture
+- **Phase 0 (src/phase0/):** Idempotent ingestion (SHA-256), ZSTD Parquet, strict chronological split.
+- **Phase 1 (src/phase1/):** Point-in-time rolling features (37) and calibrated LightGBM.
+- **Phase 2 (src/phase2/):** EV engine, 2023 blind backtest, bootstrap CIs, 12-scenario stress tests, QA frontier, Brand Governance audits.
+- **Phase 3 (src/phase3/):** 94K-product Feature Store, FastAPI scoring API, Streamlit + Plotly Executive Simulator.
+
+## Quickstart
+```powershell
+pytest -v
+uvicorn src.phase3.api:app --reload --port 8000
+streamlit run src/phase3/dashboard.py
+```
