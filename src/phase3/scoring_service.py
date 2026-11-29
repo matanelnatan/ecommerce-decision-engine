@@ -178,25 +178,26 @@ class DecisionService:
         X_aligned = X[self.feature_columns].to_numpy(dtype=np.float32)
         if hasattr(self.gbm_model, "predict_proba"):
             raw = self.gbm_model.predict_proba(X_aligned)[:, 1]
-        else:
-            kwargs: dict[str, Any] = {}
-            if self.best_iteration is not None:
-                kwargs["num_iteration"] = self.best_iteration
+        elif hasattr(self.gbm_model, "predict"):
+            kwargs = {"num_iteration": self.best_iteration} if self.best_iteration is not None else {}
             raw = self.gbm_model.predict(X_aligned, **kwargs)
-        raw_arr = np.asarray(raw, dtype=np.float64)
+        else:
+            raise TypeError(f"Unsupported gbm_model type: {type(self.gbm_model).__name__}")
+        raw_arr = np.asarray(raw, dtype=np.float64).reshape(-1)
 
         if self.calibrator is None:
             probs = raw_arr
         elif hasattr(self.calibrator, "predict_proba"):
             cal_out = np.asarray(self.calibrator.predict_proba(raw_arr), dtype=np.float64)
-            probs = cal_out[:, 1] if cal_out.ndim == 2 else cal_out
+            probs = cal_out[:, 1] if cal_out.ndim == 2 else cal_out.reshape(-1)
         elif hasattr(self.calibrator, "predict"):
-            probs = self.calibrator.predict(raw_arr)
-        elif hasattr(self.calibrator, "transform"):
-            probs = self.calibrator.transform(raw_arr)
+            probs = np.asarray(self.calibrator.predict(raw_arr), dtype=np.float64).reshape(-1)
         else:
-            probs = raw_arr
-        return np.clip(np.asarray(probs, dtype=np.float64), 0.0, 1.0)
+            raise TypeError(f"Unsupported calibrator type: {type(self.calibrator).__name__}")
+
+        if probs.shape != (len(X_aligned),):
+            raise ValueError(f"Expected {(len(X_aligned),)} predictions, got {probs.shape}")
+        return np.clip(probs, 0.0, 1.0)
 
     def _build_feature_row(self, order: dict[str, Any]) -> tuple[dict[str, float], dict[str, Any]]:
         parent_asin = order.get("parent_asin")

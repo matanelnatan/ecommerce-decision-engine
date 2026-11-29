@@ -31,3 +31,28 @@ pytest -v
 uvicorn src.phase3.api:app --reload --port 8000
 streamlit run src/phase3/dashboard.py
 ```
+
+## Reproduce Full Pipeline (Phases 0-3)
+
+Model weights (`.joblib`), raw/processed datasets, and the rebuilt feature store are git-ignored. Run the full end-to-end pipeline locally with:
+
+```bash
+python -m src.phase0.download_data
+python -m src.phase0.build_parquet
+python -m src.phase0.temporal_split
+python -m src.phase1.build_features
+python -m src.phase1.train_risk_model
+python -m src.phase2.decision_engine
+python -m src.phase2.sensitivity_and_slices
+python -m src.phase2.operational_constraints
+```
+
+## Testing
+
+```bash
+# Fast portable unit tests (no downloaded data or network required)
+pytest -v -m "not data and not network"
+
+# Full verification suite (data, trained model, API, dashboard, network)
+pytest -v
+```

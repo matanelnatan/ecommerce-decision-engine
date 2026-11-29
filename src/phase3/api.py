@@ -6,22 +6,25 @@ import os
 from contextlib import asynccontextmanager
 from typing import Any
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
 from src.phase2.operational_constraints import OperationalPolicyConfig
 from src.phase3.scoring_service import DEFAULT_CATEGORY, DecisionService
 
 
+_DEFAULT_POLICY = OperationalPolicyConfig()
+
+
 class PolicyParams(BaseModel):
-    margin_rate: float = Field(default=0.30, ge=0.05, le=0.80)
-    return_loss_rate: float = Field(default=0.55, ge=0.05, le=1.50)
-    fixed_return_cost: float = Field(default=8.0, ge=0.0, le=100.0)
-    mitigation_fixed_cost: float = Field(default=2.5, ge=0.0, le=100.0)
-    mitigation_pct_cost: float = Field(default=0.02, ge=0.0, le=0.25)
-    mitigation_effectiveness: float = Field(default=0.35, ge=0.0, le=0.95)
-    false_block_penalty_rate: float = Field(default=0.05, ge=0.0, le=0.50)
-    max_mitigate_rate: float = Field(default=0.10, ge=0.0, le=1.0)
+    margin_rate: float = Field(default=_DEFAULT_POLICY.margin_rate, ge=0.05, le=0.80)
+    return_loss_rate: float = Field(default=_DEFAULT_POLICY.return_loss_rate, ge=0.05, le=1.50)
+    fixed_return_cost: float = Field(default=_DEFAULT_POLICY.fixed_return_cost, ge=0.0, le=100.0)
+    mitigation_fixed_cost: float = Field(default=_DEFAULT_POLICY.mitigation_fixed_cost, ge=0.0, le=100.0)
+    mitigation_pct_cost: float = Field(default=_DEFAULT_POLICY.mitigation_pct_cost, ge=0.0, le=0.25)
+    mitigation_effectiveness: float = Field(default=_DEFAULT_POLICY.mitigation_effectiveness, ge=0.0, le=0.95)
+    false_block_penalty_rate: float = Field(default=_DEFAULT_POLICY.false_block_penalty_rate, ge=0.0, le=0.50)
+    max_mitigate_rate: float = Field(default=_DEFAULT_POLICY.max_mitigate_rate, ge=0.0, le=1.0)
 
     def to_config(self) -> OperationalPolicyConfig:
         return OperationalPolicyConfig(**self.model_dump())
@@ -94,7 +97,7 @@ def create_app(category: str | None = None) -> FastAPI:
         }
 
     @app.get("/v1/catalog/sample")
-    def catalog_sample(request: Request, limit: int = 6) -> dict[str, Any]:
+    def catalog_sample(request: Request, limit: int = Query(default=6, ge=1, le=50)) -> dict[str, Any]:
         svc = _svc(request)
         return {"category": svc.category, "samples": svc.sample_catalog_products(limit=limit)}
 
