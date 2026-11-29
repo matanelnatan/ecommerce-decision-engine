@@ -9,3 +9,5 @@ data/processed/*
 *.duckdb
 *.duckdb.wal
 .DS_Store
+
+artifacts/models/*.joblib

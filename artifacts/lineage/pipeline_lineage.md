@@ -9,4 +9,6 @@ flowchart TD
     STEP0_3_PARQUET --> STEP0_4_TEMPORAL_SPLIT
     STEP1_1_FEATURES["step1_1_features: Point-in-Time Causal Feature Engineering"]
     STEP0_4_TEMPORAL_SPLIT --> STEP1_1_FEATURES
+    STEP1_2_RISK_MODEL["step1_2_risk_model: Calibrated LightGBM Risk Model & Benchmark"]
+    STEP1_1_FEATURES --> STEP1_2_RISK_MODEL
 ```

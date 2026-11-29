@@ -1,0 +1,134 @@
+{
+  "category": "Appliances",
+  "trained_at_utc": "2026-11-29T16:23:12.767719+00:00",
+  "best_iteration": 186,
+  "feature_count": 37,
+  "benchmark": {
+    "validation_2022": {
+      "heuristic_prior": {
+        "roc_auc": 0.68783,
+        "pr_auc": 0.37334,
+        "log_loss": 0.48051,
+        "brier_score": 0.15321,
+        "ece": 0.04889,
+        "mean_pred_prob": 0.15754,
+        "actual_pos_rate": 0.20643
+      },
+      "logistic_regression": {
+        "roc_auc": 0.69622,
+        "pr_auc": 0.39132,
+        "log_loss": 0.46862,
+        "brier_score": 0.14985,
+        "ece": 0.01683,
+        "mean_pred_prob": 0.21245,
+        "actual_pos_rate": 0.20643
+      },
+      "lightgbm_raw": {
+        "roc_auc": 0.70732,
+        "pr_auc": 0.40684,
+        "log_loss": 0.46116,
+        "brier_score": 0.14724,
+        "ece": 0.00352,
+        "mean_pred_prob": 0.2038,
+        "actual_pos_rate": 0.20643
+      },
+      "lightgbm_calibrated_h2": {
+        "roc_auc": 0.71255,
+        "pr_auc": 0.41088,
+        "log_loss": 0.45911,
+        "brier_score": 0.14657,
+        "ece": 0.0109,
+        "mean_pred_prob": 0.21669,
+        "actual_pos_rate": 0.20614
+      }
+    },
+    "test_2023_blind": {
+      "heuristic_prior": {
+        "roc_auc": 0.69125,
+        "pr_auc": 0.38689,
+        "log_loss": 0.49024,
+        "brier_score": 0.15722,
+        "ece": 0.05211,
+        "mean_pred_prob": 0.16249,
+        "actual_pos_rate": 0.2146
+      },
+      "logistic_regression": {
+        "roc_auc": 0.69628,
+        "pr_auc": 0.40537,
+        "log_loss": 0.4782,
+        "brier_score": 0.15359,
+        "ece": 0.0168,
+        "mean_pred_prob": 0.21834,
+        "actual_pos_rate": 0.2146
+      },
+      "lightgbm_raw": {
+        "roc_auc": 0.71273,
+        "pr_auc": 0.42055,
+        "log_loss": 0.46896,
+        "brier_score": 0.15065,
+        "ece": 0.00913,
+        "mean_pred_prob": 0.20547,
+        "actual_pos_rate": 0.2146
+      },
+      "lightgbm_calibrated": {
+        "roc_auc": 0.71273,
+        "pr_auc": 0.42055,
+        "log_loss": 0.46868,
+        "brier_score": 0.15054,
+        "ece": 0.00392,
+        "mean_pred_prob": 0.21374,
+        "actual_pos_rate": 0.2146
+      }
+    }
+  },
+  "top_features_by_gain": [
+    {
+      "feature": "prod_prior_avg_rating",
+      "gain_share_pct": 37.09
+    },
+    {
+      "feature": "prod_365d_neg_rate",
+      "gain_share_pct": 18.08
+    },
+    {
+      "feature": "prod_prior_neg_rate",
+      "gain_share_pct": 10.64
+    },
+    {
+      "feature": "verified_purchase",
+      "gain_share_pct": 5.78
+    },
+    {
+      "feature": "prod_90d_avg_rating",
+      "gain_share_pct": 4.36
+    },
+    {
+      "feature": "store_90d_neg_rate",
+      "gain_share_pct": 3.03
+    },
+    {
+      "feature": "prod_prior_pos_rate",
+      "gain_share_pct": 2.65
+    },
+    {
+      "feature": "cat_90d_neg_rate",
+      "gain_share_pct": 2.65
+    },
+    {
+      "feature": "prod_90d_neg_rate",
+      "gain_share_pct": 1.36
+    },
+    {
+      "feature": "store_prior_reviews",
+      "gain_share_pct": 1.04
+    },
+    {
+      "feature": "store_prior_neg_rate",
+      "gain_share_pct": 1.03
+    },
+    {
+      "feature": "days_since_prev_review",
+      "gain_share_pct": 0.95
+    }
+  ]
+}

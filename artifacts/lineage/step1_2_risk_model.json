@@ -1,0 +1,20 @@
+{
+  "step_id": "step1_2_risk_model",
+  "step_name": "Calibrated LightGBM Risk Model & Benchmark",
+  "recorded_at_utc": "2026-11-29T16:23:12.768668+00:00",
+  "inputs": {
+    "features_parquet": "Appliances_features.parquet",
+    "feature_count": 37
+  },
+  "outputs": {
+    "model_bundle": "Appliances_risk_model_bundle.joblib",
+    "metrics_report": "Appliances_risk_metrics.json"
+  },
+  "metrics": {
+    "test_roc_auc": 0.71273,
+    "baseline_roc_auc": 0.69125,
+    "test_pr_auc": 0.42055,
+    "test_brier_score": 0.15054,
+    "test_ece": 0.00392
+  }
+}
