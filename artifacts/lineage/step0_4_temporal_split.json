@@ -1,0 +1,71 @@
+{
+  "step_id": "step0_4_temporal_split",
+  "step_name": "Temporal Split & Target Materialization",
+  "recorded_at_utc": "2026-11-29T11:08:52.215002+00:00",
+  "inputs": {
+    "reviews_parquet": "Appliances_reviews.parquet",
+    "meta_parquet": "meta_Appliances.parquet",
+    "boundaries": {
+      "warmup_end": "2015-01-01 00:00:00",
+      "train_end": "2022-01-01 00:00:00",
+      "val_end": "2023-01-01 00:00:00"
+    }
+  },
+  "outputs": {
+    "dataset_base_parquet": "Appliances_dataset_base.parquet"
+  },
+  "metrics": {
+    "total_rows": 2105948,
+    "warmup_rows": 149114,
+    "train_rows": 1537427,
+    "val_rows": 296199,
+    "test_rows": 123208,
+    "negative_rate_pct": 15.48,
+    "splits": {
+      "warmup": {
+        "rows": 149114,
+        "unique_products": 12408,
+        "unique_users": 135346,
+        "min_ts": "2000-10-23 14:37:23",
+        "max_ts": "2014-12-31 23:51:31",
+        "negative_rate_pct": 13.36,
+        "positive_rate_pct": 80.44,
+        "cold_start_product_pct": 8.32,
+        "priced_review_pct": 63.28
+      },
+      "train": {
+        "rows": 1537427,
+        "unique_products": 71210,
+        "unique_users": 1310674,
+        "min_ts": "2015-01-01 00:06:10",
+        "max_ts": "2021-12-31 23:59:10.591",
+        "negative_rate_pct": 14.21,
+        "positive_rate_pct": 81.24,
+        "cold_start_product_pct": 4.12,
+        "priced_review_pct": 73.03
+      },
+      "val": {
+        "rows": 296199,
+        "unique_products": 34305,
+        "unique_users": 272736,
+        "min_ts": "2022-01-01 00:00:45.327",
+        "max_ts": "2022-12-31 23:59:57.277",
+        "negative_rate_pct": 20.64,
+        "positive_rate_pct": 73.77,
+        "cold_start_product_pct": 4.24,
+        "priced_review_pct": 85.95
+      },
+      "test": {
+        "rows": 123208,
+        "unique_products": 23334,
+        "unique_users": 114594,
+        "min_ts": "2023-01-01 00:00:14.444",
+        "max_ts": "2023-09-12 16:29:17.016",
+        "negative_rate_pct": 21.46,
+        "positive_rate_pct": 72.76,
+        "cold_start_product_pct": 4.85,
+        "priced_review_pct": 90.48
+      }
+    }
+  }
+}

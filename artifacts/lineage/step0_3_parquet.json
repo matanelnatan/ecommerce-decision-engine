@@ -1,0 +1,21 @@
+{
+  "step_id": "step0_3_parquet",
+  "step_name": "Clean & Convert Raw JSONL.GZ to ZSTD Parquet",
+  "recorded_at_utc": "2026-11-29T11:08:49.072464+00:00",
+  "inputs": {
+    "raw_reviews_rows": 2128605,
+    "raw_meta_rows": 94327
+  },
+  "outputs": {
+    "reviews_parquet": "Appliances_reviews.parquet",
+    "meta_parquet": "meta_Appliances.parquet"
+  },
+  "metrics": {
+    "clean_rows": 2105948,
+    "dropped_rows": 22657,
+    "unique_products": 94319,
+    "unique_users": 1755732,
+    "join_rate": 1.0,
+    "reviews_with_price_rate": 0.7518
+  }
+}

@@ -1,0 +1,10 @@
+# Pipeline Data Lineage & Funnel
+
+Auto-generated from `artifacts/lineage/*.json`. Do not edit manually.
+
+```mermaid
+flowchart TD
+    STEP0_3_PARQUET["step0_3_parquet: Clean & Convert Raw JSONL.GZ to ZSTD Parquet<br/>Clean Rows: 2,105,948<br/>Dropped/Deduped: 22,657<br/>Products: 94,319"]
+    STEP0_4_TEMPORAL_SPLIT["step0_4_temporal_split: Temporal Split & Target Materialization<br/>Train: 1,537,427 | Val: 296,199 | Test: 123,208<br/>Defect/Neg Rate: 15.48%"]
+    STEP0_3_PARQUET --> STEP0_4_TEMPORAL_SPLIT
+```
