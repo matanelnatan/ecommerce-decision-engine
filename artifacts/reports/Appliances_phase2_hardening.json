@@ -1,0 +1,417 @@
+{
+  "category": "Appliances",
+  "generated_at_utc": "2026-11-29T16:58:53.183154+00:00",
+  "default_hardened_config": {
+    "margin_rate": 0.3,
+    "return_loss_rate": 0.55,
+    "fixed_return_cost": 8.0,
+    "mitigation_fixed_cost": 2.5,
+    "mitigation_pct_cost": 0.02,
+    "mitigation_effectiveness": 0.35,
+    "false_block_penalty_rate": 0.05,
+    "max_mitigate_rate": 0.1
+  },
+  "price_observability_audit": {
+    "observed_real_price": {
+      "orders": 111479,
+      "gmv_usd": 7487278.69,
+      "actual_defect_rate_pct": 20.56,
+      "base_ev2_lift_vs_approve_all_usd": 365472.66,
+      "base_ev2_lift_vs_ml_flat_usd": 13807.67,
+      "hardened_3tier_lift_usd": 479254.56,
+      "hardened_approve_pct": 68.4,
+      "hardened_mitigate_pct": 9.7,
+      "hardened_block_pct": 21.9
+    },
+    "imputed_price": {
+      "orders": 11729,
+      "gmv_usd": 1080031.23,
+      "actual_defect_rate_pct": 29.99,
+      "base_ev2_lift_vs_approve_all_usd": 124942.06,
+      "base_ev2_lift_vs_ml_flat_usd": 1944.38,
+      "hardened_3tier_lift_usd": 140939.08,
+      "hardened_approve_pct": 56.2,
+      "hardened_mitigate_pct": 13.0,
+      "hardened_block_pct": 30.8
+    }
+  },
+  "cold_start_vs_warm_start_audit": {
+    "cold_start_0_prior": {
+      "orders": 5981,
+      "gmv_usd": 455146.41,
+      "actual_defect_rate_pct": 22.92,
+      "base_ev2_lift_vs_approve_all_usd": 22412.13,
+      "base_ev2_lift_vs_ml_flat_usd": 2297.35,
+      "hardened_3tier_lift_usd": 33090.02,
+      "hardened_approve_pct": 80.4,
+      "hardened_mitigate_pct": 7.2,
+      "hardened_block_pct": 12.4
+    },
+    "warm_start_gt0_prior": {
+      "orders": 117227,
+      "gmv_usd": 8112163.5,
+      "actual_defect_rate_pct": 21.39,
+      "base_ev2_lift_vs_approve_all_usd": 468002.58,
+      "base_ev2_lift_vs_ml_flat_usd": 13454.7,
+      "hardened_3tier_lift_usd": 587103.63,
+      "hardened_approve_pct": 66.6,
+      "hardened_mitigate_pct": 10.1,
+      "hardened_block_pct": 23.3
+    }
+  },
+  "qa_capacity_frontier": [
+    {
+      "capacity_label": "0% (2-Tier Only)",
+      "max_mitigate_rate": 0.0,
+      "net_profit_usd": 595019.74,
+      "lift_vs_approve_all_usd": 426154.22,
+      "approve_pct": 75.45,
+      "mitigate_pct": 0.0,
+      "block_pct": 24.55,
+      "gmv_retained_pct": 71.71,
+      "fulfilled_defect_rate_pct": 15.82
+    },
+    {
+      "capacity_label": "5% QA Cap",
+      "max_mitigate_rate": 0.05,
+      "net_profit_usd": 752033.87,
+      "lift_vs_approve_all_usd": 583168.35,
+      "approve_pct": 71.38,
+      "mitigate_pct": 5.0,
+      "block_pct": 23.62,
+      "gmv_retained_pct": 78.04,
+      "fulfilled_defect_rate_pct": 16.13
+    },
+    {
+      "capacity_label": "10% QA Cap (Default)",
+      "max_mitigate_rate": 0.1,
+      "net_profit_usd": 789059.16,
+      "lift_vs_approve_all_usd": 620193.64,
+      "approve_pct": 67.24,
+      "mitigate_pct": 10.0,
+      "block_pct": 22.76,
+      "gmv_retained_pct": 79.67,
+      "fulfilled_defect_rate_pct": 16.42
+    },
+    {
+      "capacity_label": "15% QA Cap",
+      "max_mitigate_rate": 0.15,
+      "net_profit_usd": 810273.59,
+      "lift_vs_approve_all_usd": 641408.08,
+      "approve_pct": 63.34,
+      "mitigate_pct": 15.0,
+      "block_pct": 21.66,
+      "gmv_retained_pct": 81.25,
+      "fulfilled_defect_rate_pct": 16.74
+    },
+    {
+      "capacity_label": "25% QA Cap",
+      "max_mitigate_rate": 0.25,
+      "net_profit_usd": 817635.92,
+      "lift_vs_approve_all_usd": 648770.4,
+      "approve_pct": 58.13,
+      "mitigate_pct": 21.48,
+      "block_pct": 20.4,
+      "gmv_retained_pct": 82.44,
+      "fulfilled_defect_rate_pct": 17.09
+    },
+    {
+      "capacity_label": "Unlimited QA",
+      "max_mitigate_rate": 1.0,
+      "net_profit_usd": 817635.92,
+      "lift_vs_approve_all_usd": 648770.4,
+      "approve_pct": 58.13,
+      "mitigate_pct": 21.48,
+      "block_pct": 20.4,
+      "gmv_retained_pct": 82.44,
+      "fulfilled_defect_rate_pct": 17.09
+    }
+  ],
+  "hardened_price_tier_breakdown": [
+    {
+      "price_tier": "<$20",
+      "orders": 50154,
+      "defect_rate_pct": 18.11,
+      "hardened_lift_usd": 28559.4,
+      "approve_pct": 70.0,
+      "mitigate_pct": 0.0,
+      "block_pct": 30.0
+    },
+    {
+      "price_tier": "$20-$50",
+      "orders": 42389,
+      "defect_rate_pct": 20.34,
+      "hardened_lift_usd": 31699.35,
+      "approve_pct": 82.6,
+      "mitigate_pct": 0.0,
+      "block_pct": 17.4
+    },
+    {
+      "price_tier": "$50-$150",
+      "orders": 17970,
+      "defect_rate_pct": 27.73,
+      "hardened_lift_usd": 66341.9,
+      "approve_pct": 58.3,
+      "mitigate_pct": 19.1,
+      "block_pct": 22.7
+    },
+    {
+      "price_tier": "$150+",
+      "orders": 12695,
+      "defect_rate_pct": 29.55,
+      "hardened_lift_usd": 493593.0,
+      "approve_pct": 17.6,
+      "mitigate_pct": 70.1,
+      "block_pct": 12.4
+    }
+  ],
+  "false_block_penalty_sensitivity": [
+    {
+      "false_block_penalty_rate": 0.0,
+      "ev2_block_pct": 30.41,
+      "ev2_false_block_rate_pct": 24.55,
+      "ev2_lift_usd": 490414.71,
+      "ev3_cap10_block_pct": 28.36,
+      "ev3_cap10_mitigate_pct": 10.0,
+      "ev3_cap10_false_block_rate_pct": 22.9,
+      "ev3_cap10_lift_usd": 664159.79
+    },
+    {
+      "false_block_penalty_rate": 0.05,
+      "ev2_block_pct": 24.55,
+      "ev2_false_block_rate_pct": 19.13,
+      "ev2_lift_usd": 426154.22,
+      "ev3_cap10_block_pct": 22.76,
+      "ev3_cap10_mitigate_pct": 10.0,
+      "ev3_cap10_false_block_rate_pct": 17.8,
+      "ev3_cap10_lift_usd": 620193.64
+    },
+    {
+      "false_block_penalty_rate": 0.1,
+      "ev2_block_pct": 19.74,
+      "ev2_false_block_rate_pct": 14.88,
+      "ev2_lift_usd": 367124.51,
+      "ev3_cap10_block_pct": 18.18,
+      "ev3_cap10_mitigate_pct": 10.0,
+      "ev3_cap10_false_block_rate_pct": 13.77,
+      "ev3_cap10_lift_usd": 584265.76
+    },
+    {
+      "false_block_penalty_rate": 0.15,
+      "ev2_block_pct": 15.85,
+      "ev2_false_block_rate_pct": 11.52,
+      "ev2_lift_usd": 324221.37,
+      "ev3_cap10_block_pct": 14.43,
+      "ev3_cap10_mitigate_pct": 10.0,
+      "ev3_cap10_false_block_rate_pct": 10.59,
+      "ev3_cap10_lift_usd": 553739.66
+    }
+  ],
+  "brand_governance": {
+    "category_baseline_defect_rate_pct": 21.46,
+    "high_defect_rate_brands": [
+      {
+        "brand_or_store": "ZIGGURAT PRODUCTS",
+        "orders": 110,
+        "avg_price_usd": 42.41,
+        "gmv_usd": 4665.51,
+        "actual_defect_rate_pct": 69.09,
+        "defect_delta_vs_cat_pp": 47.63,
+        "ev2_block_rate_pct": 100.0,
+        "ev2_lift_usd": 1967.54
+      },
+      {
+        "brand_or_store": "RECAFIMIL",
+        "orders": 152,
+        "avg_price_usd": 24.54,
+        "gmv_usd": 3730.3,
+        "actual_defect_rate_pct": 59.21,
+        "defect_delta_vs_cat_pp": 37.75,
+        "ev2_block_rate_pct": 100.0,
+        "ev2_lift_usd": 1562.74
+      },
+      {
+        "brand_or_store": "FireFly Home",
+        "orders": 120,
+        "avg_price_usd": 25.94,
+        "gmv_usd": 3112.8,
+        "actual_defect_rate_pct": 58.33,
+        "defect_delta_vs_cat_pp": 36.87,
+        "ev2_block_rate_pct": 98.3,
+        "ev2_lift_usd": 1188.16
+      },
+      {
+        "brand_or_store": "Igloo",
+        "orders": 316,
+        "avg_price_usd": 135.35,
+        "gmv_usd": 42771.04,
+        "actual_defect_rate_pct": 51.9,
+        "defect_delta_vs_cat_pp": 30.44,
+        "ev2_block_rate_pct": 96.5,
+        "ev2_lift_usd": 7110.52
+      },
+      {
+        "brand_or_store": "Galanz",
+        "orders": 125,
+        "avg_price_usd": 541.02,
+        "gmv_usd": 67627.75,
+        "actual_defect_rate_pct": 51.2,
+        "defect_delta_vs_cat_pp": 29.74,
+        "ev2_block_rate_pct": 63.2,
+        "ev2_lift_usd": 7503.75
+      },
+      {
+        "brand_or_store": "GE PROFILE",
+        "orders": 536,
+        "avg_price_usd": 415.32,
+        "gmv_usd": 222609.8,
+        "actual_defect_rate_pct": 51.12,
+        "defect_delta_vs_cat_pp": 29.66,
+        "ev2_block_rate_pct": 99.3,
+        "ev2_lift_usd": 14824.11
+      },
+      {
+        "brand_or_store": "DFDEHU",
+        "orders": 111,
+        "avg_price_usd": 25.75,
+        "gmv_usd": 2857.89,
+        "actual_defect_rate_pct": 50.45,
+        "defect_delta_vs_cat_pp": 28.99,
+        "ev2_block_rate_pct": 94.6,
+        "ev2_lift_usd": 814.8
+      },
+      {
+        "brand_or_store": "BRBHOM",
+        "orders": 116,
+        "avg_price_usd": 20.58,
+        "gmv_usd": 2387.32,
+        "actual_defect_rate_pct": 47.41,
+        "defect_delta_vs_cat_pp": 25.95,
+        "ev2_block_rate_pct": 97.4,
+        "ev2_lift_usd": 796.7
+      },
+      {
+        "brand_or_store": "CROWNFUL",
+        "orders": 216,
+        "avg_price_usd": 127.34,
+        "gmv_usd": 27505.6,
+        "actual_defect_rate_pct": 45.37,
+        "defect_delta_vs_cat_pp": 23.91,
+        "ev2_block_rate_pct": 94.0,
+        "ev2_lift_usd": 2846.69
+      },
+      {
+        "brand_or_store": "StoveGuard",
+        "orders": 175,
+        "avg_price_usd": 55.9,
+        "gmv_usd": 9783.25,
+        "actual_defect_rate_pct": 45.14,
+        "defect_delta_vs_cat_pp": 23.68,
+        "ev2_block_rate_pct": 98.3,
+        "ev2_lift_usd": 1532.84
+      }
+    ],
+    "high_dollar_exposure_brands": [
+      {
+        "brand_or_store": "FREE VILLAGE",
+        "orders": 566,
+        "avg_price_usd": 483.53,
+        "gmv_usd": 273680.22,
+        "actual_defect_rate_pct": 41.34,
+        "defect_delta_vs_cat_pp": 19.88,
+        "ev2_block_rate_pct": 62.2,
+        "ev2_lift_usd": 59883.74
+      },
+      {
+        "brand_or_store": "GE",
+        "orders": 2316,
+        "avg_price_usd": 95.36,
+        "gmv_usd": 220853.11,
+        "actual_defect_rate_pct": 26.73,
+        "defect_delta_vs_cat_pp": 5.27,
+        "ev2_block_rate_pct": 37.7,
+        "ev2_lift_usd": 29898.05
+      },
+      {
+        "brand_or_store": "FRIGIDAIRE",
+        "orders": 2099,
+        "avg_price_usd": 147.74,
+        "gmv_usd": 310106.28,
+        "actual_defect_rate_pct": 26.06,
+        "defect_delta_vs_cat_pp": 4.6,
+        "ev2_block_rate_pct": 35.9,
+        "ev2_lift_usd": 19135.61
+      },
+      {
+        "brand_or_store": "LG",
+        "orders": 1161,
+        "avg_price_usd": 114.36,
+        "gmv_usd": 132777.27,
+        "actual_defect_rate_pct": 18.69,
+        "defect_delta_vs_cat_pp": -2.77,
+        "ev2_block_rate_pct": 20.8,
+        "ev2_lift_usd": 18223.15
+      },
+      {
+        "brand_or_store": "GE PROFILE",
+        "orders": 536,
+        "avg_price_usd": 415.32,
+        "gmv_usd": 222609.8,
+        "actual_defect_rate_pct": 51.12,
+        "defect_delta_vs_cat_pp": 29.66,
+        "ev2_block_rate_pct": 99.3,
+        "ev2_lift_usd": 14824.11
+      },
+      {
+        "brand_or_store": "SAMSUNG",
+        "orders": 1137,
+        "avg_price_usd": 121.17,
+        "gmv_usd": 137768.89,
+        "actual_defect_rate_pct": 27.0,
+        "defect_delta_vs_cat_pp": 5.54,
+        "ev2_block_rate_pct": 15.8,
+        "ev2_lift_usd": 14627.32
+      },
+      {
+        "brand_or_store": "Gevi Household",
+        "orders": 327,
+        "avg_price_usd": 395.2,
+        "gmv_usd": 129229.37,
+        "actual_defect_rate_pct": 40.37,
+        "defect_delta_vs_cat_pp": 18.91,
+        "ev2_block_rate_pct": 74.3,
+        "ev2_lift_usd": 12411.9
+      },
+      {
+        "brand_or_store": "Thereye",
+        "orders": 349,
+        "avg_price_usd": 398.04,
+        "gmv_usd": 138916.51,
+        "actual_defect_rate_pct": 36.1,
+        "defect_delta_vs_cat_pp": 14.64,
+        "ev2_block_rate_pct": 25.5,
+        "ev2_lift_usd": 10211.76
+      },
+      {
+        "brand_or_store": "Galanz",
+        "orders": 125,
+        "avg_price_usd": 541.02,
+        "gmv_usd": 67627.75,
+        "actual_defect_rate_pct": 51.2,
+        "defect_delta_vs_cat_pp": 29.74,
+        "ev2_block_rate_pct": 63.2,
+        "ev2_lift_usd": 7503.75
+      },
+      {
+        "brand_or_store": "Kenmore",
+        "orders": 482,
+        "avg_price_usd": 110.62,
+        "gmv_usd": 53321.14,
+        "actual_defect_rate_pct": 34.44,
+        "defect_delta_vs_cat_pp": 12.98,
+        "ev2_block_rate_pct": 58.9,
+        "ev2_lift_usd": 7188.94
+      }
+    ]
+  }
+}

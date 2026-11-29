@@ -15,4 +15,6 @@ flowchart TD
     STEP1_2_RISK_MODEL --> STEP2_1_DECISION_ENGINE
     STEP2_2_SENSITIVITY_DIAGNOSTICS["step2_2_sensitivity_diagnostics: Economic Stress-Testing, Bootstrap CI & Slice Diagnostics"]
     STEP2_1_DECISION_ENGINE --> STEP2_2_SENSITIVITY_DIAGNOSTICS
+    STEP2_3_HARDENING_AUDIT["step2_3_hardening_audit: Operational Constraints, Price Observability & Brand Governance Audit"]
+    STEP2_2_SENSITIVITY_DIAGNOSTICS --> STEP2_3_HARDENING_AUDIT
 ```

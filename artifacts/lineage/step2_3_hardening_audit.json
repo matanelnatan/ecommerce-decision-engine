@@ -1,0 +1,19 @@
+{
+  "step_id": "step2_3_hardening_audit",
+  "step_name": "Operational Constraints, Price Observability & Brand Governance Audit",
+  "recorded_at_utc": "2026-11-29T16:58:53.187099+00:00",
+  "inputs": {
+    "test_decisions": "Appliances_test_decisions.parquet",
+    "features": "Appliances_features.parquet"
+  },
+  "outputs": {
+    "hardening_report": "Appliances_phase2_hardening.json"
+  },
+  "metrics": {
+    "observed_price_orders_pct": 90.48,
+    "observed_price_ev2_lift_usd": 365472.66,
+    "cold_start_ev2_lift_usd": 22412.13,
+    "hardened_cap10_lift_usd": 620193.64,
+    "hardened_cap10_mitigate_pct": 10.0
+  }
+}
