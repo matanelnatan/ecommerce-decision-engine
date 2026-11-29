@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+_ROOT = str(Path(__file__).resolve().parents[2])
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
 from typing import Any
 
 import pandas as pd
@@ -23,6 +27,31 @@ from src.phase3.scoring_service import (
 @st.cache_resource(show_spinner="Loading calibrated risk model & 94K-product feature store...")
 def get_service(category: str = DEFAULT_CATEGORY) -> DecisionService:
     return DecisionService(category=category)
+
+
+@st.cache_data(show_spinner="Running 2023 blind policy simulation...")
+def run_cached_simulation(
+    category: str,
+    margin_rate: float,
+    return_loss_rate: float,
+    fixed_return_cost: float,
+    mitigation_fixed_cost: float,
+    mitigation_pct_cost: float,
+    mitigation_effectiveness: float,
+    false_block_penalty_rate: float,
+    max_mitigate_rate: float,
+) -> dict[str, Any]:
+    cfg = OperationalPolicyConfig(
+        margin_rate=margin_rate,
+        return_loss_rate=return_loss_rate,
+        fixed_return_cost=fixed_return_cost,
+        mitigation_fixed_cost=mitigation_fixed_cost,
+        mitigation_pct_cost=mitigation_pct_cost,
+        mitigation_effectiveness=mitigation_effectiveness,
+        false_block_penalty_rate=false_block_penalty_rate,
+        max_mitigate_rate=max_mitigate_rate,
+    )
+    return get_service(category).simulate_policy(policy_cfg=cfg, include_frontier=True)
 
 
 def load_static_reports(category: str = DEFAULT_CATEGORY) -> dict[str, Any]:
@@ -167,16 +196,17 @@ def render_dashboard() -> None:
 
     # Sidebar: Interactive Unit Economics & Operational Policy Controls
     st.sidebar.header("⚙️ Unit Economics & Ops Policy")
-    margin_pct = st.sidebar.slider("Gross Margin (%)", 10, 60, 30, step=1)
-    return_loss_pct = st.sidebar.slider("Return Value Loss (% of Price)", 15, 90, 55, step=5)
-    fixed_return_cost = st.sidebar.slider("Fixed Reverse-Logistics Cost ($)", 0.0, 25.0, 8.0, step=0.5)
+    defaults = OperationalPolicyConfig()
+    margin_pct = st.sidebar.slider("Gross Margin (%)", 10, 60, int(round(defaults.margin_rate * 100)), step=1)
+    return_loss_pct = st.sidebar.slider("Return Value Loss (% of Price)", 15, 90, int(round(defaults.return_loss_rate * 100)), step=5)
+    fixed_return_cost = st.sidebar.slider("Fixed Reverse-Logistics Cost ($)", 0.0, 25.0, float(defaults.fixed_return_cost), step=0.5)
     st.sidebar.divider()
-    mit_fixed = st.sidebar.slider("QA Base Fixed Cost ($)", 0.0, 15.0, 2.5, step=0.5)
-    mit_pct = st.sidebar.slider("QA Variable Cost (% of Price)", 0.0, 10.0, 2.0, step=0.5)
-    mit_eff = st.sidebar.slider("QA Defect Reduction Effectiveness (%)", 10, 75, 35, step=5)
+    mit_fixed = st.sidebar.slider("QA Base Fixed Cost ($)", 0.0, 15.0, float(defaults.mitigation_fixed_cost), step=0.5)
+    mit_pct = st.sidebar.slider("QA Variable Cost (% of Price)", 0.0, 10.0, round(defaults.mitigation_pct_cost * 100.0, 2), step=0.5)
+    mit_eff = st.sidebar.slider("QA Defect Reduction Effectiveness (%)", 10, 75, int(round(defaults.mitigation_effectiveness * 100)), step=5)
     st.sidebar.divider()
-    churn_pen_pct = st.sidebar.slider("False-Block Churn Penalty (% of Price)", 0, 25, 5, step=1)
-    qa_cap_pct = st.sidebar.slider("Warehouse QA Capacity Cap (% of Orders)", 0, 50, 10, step=1)
+    churn_pen_pct = st.sidebar.slider("False-Block Churn Penalty (% of Price)", 0, 25, int(round(defaults.false_block_penalty_rate * 100)), step=1)
+    qa_cap_pct = st.sidebar.slider("Warehouse QA Capacity Cap (% of Orders)", 0, 50, int(round(defaults.max_mitigate_rate * 100)), step=1)
 
     cfg = OperationalPolicyConfig(
         margin_rate=margin_pct / 100.0,
@@ -189,7 +219,17 @@ def render_dashboard() -> None:
         max_mitigate_rate=qa_cap_pct / 100.0,
     )
 
-    sim = svc.simulate_policy(policy_cfg=cfg, include_frontier=True)
+    sim = run_cached_simulation(
+        DEFAULT_CATEGORY,
+        cfg.margin_rate,
+        cfg.return_loss_rate,
+        cfg.fixed_return_cost,
+        cfg.mitigation_fixed_cost,
+        cfg.mitigation_pct_cost,
+        cfg.mitigation_effectiveness,
+        cfg.false_block_penalty_rate,
+        cfg.max_mitigate_rate,
+    )
     s = sim["summary"]
 
     # Top KPI Strip

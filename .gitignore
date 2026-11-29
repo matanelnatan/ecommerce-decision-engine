@@ -11,3 +11,6 @@ data/processed/*
 .DS_Store
 
 artifacts/models/*.joblib
+
+artifacts/models/*_feature_store.parquet
+artifacts/models/*_feature_store_meta.json

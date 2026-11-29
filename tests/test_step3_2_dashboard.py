@@ -37,3 +37,26 @@ def test_dashboard_figures_and_reports_build_cleanly() -> None:
     reports = load_static_reports(category=CATEGORY)
     assert "benchmark" in reports["risk_metrics"]
     assert "bootstrap_95_ci" in reports["diagnostics"]
+
+def test_dashboard_imports_without_pythonpath():
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    env = os.environ.copy()
+    env.pop("PYTHONPATH", None)
+    code = (
+        "import importlib.util; "
+        "spec = importlib.util.spec_from_file_location('dash', 'dashboard.py'); "
+        "mod = importlib.util.module_from_spec(spec); "
+        "spec.loader.exec_module(mod)"
+    )
+    res = subprocess.run(
+        [sys.executable, "-c", code],
+        cwd=Path("src/phase3"),
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert res.returncode == 0, res.stderr
