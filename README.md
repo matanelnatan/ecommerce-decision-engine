@@ -3,6 +3,13 @@
 An end-to-end, leakage-free Machine Learning & Unit-Economics Decision System built on 2.1M+ Amazon Appliances reviews (2000-2023).
 Predicts calibrated post-purchase defect risk and selects the EV-optimal fulfillment action (APPROVE, MITIGATE, or BLOCK) under QA capacity and customer churn constraints.
 
+
+## Interactive Dashboard & Real-Time Decision Inspector
+
+| Portfolio Policy & QA Capacity Frontier (2023 Blind Test) | Real-Time Counterfactual Order Inspector (`ASIN B09VTZ54J7`) |
+| :---: | :---: |
+| ![Portfolio Policy & Capacity Frontier](docs/images/dashboard_frontier.png) | ![Real-Time Order Decision Inspector](docs/images/dashboard_inspector.png) |
+
 ## Key Results (2023 Blind Test - 123,208 Orders | $8.57M GMV)
 
 | Policy | Net Profit ($) | Lift vs. Approve-All | GMV Retained | Fulfilled Defect Rate |
