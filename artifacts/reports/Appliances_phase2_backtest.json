@@ -1,0 +1,84 @@
+{
+  "category": "Appliances",
+  "generated_at_utc": "2026-11-29T16:26:46.470692+00:00",
+  "test_order_count": 123208,
+  "test_total_gmv_usd": 8567309.91,
+  "unit_economics": {
+    "margin_rate": 0.3,
+    "return_loss_rate": 0.55,
+    "fixed_return_cost": 8.0,
+    "mitigation_cost": 2.5,
+    "mitigation_effectiveness": 0.35
+  },
+  "val_2022_tuned_thresholds": {
+    "heuristic_block_cutoff": 0.225,
+    "ml_flat_cutoff": 0.315
+  },
+  "policy_comparison_2023": [
+    {
+      "policy": "approve_all",
+      "total_net_profit_usd": 168865.52,
+      "profit_lift_vs_approve_all_usd": 0.0,
+      "profit_lift_pct": 0.0,
+      "avg_profit_per_order_usd": 1.3706,
+      "approve_rate_pct": 100.0,
+      "mitigate_rate_pct": 0.0,
+      "block_rate_pct": 0.0,
+      "gmv_retained_pct": 100.0,
+      "bad_orders_blocked_pct": 0.0,
+      "fulfilled_defect_rate_pct": 21.46
+    },
+    {
+      "policy": "heuristic_block",
+      "total_net_profit_usd": 570172.32,
+      "profit_lift_vs_approve_all_usd": 401306.8,
+      "profit_lift_pct": 237.65,
+      "avg_profit_per_order_usd": 4.6277,
+      "approve_rate_pct": 77.65,
+      "mitigate_rate_pct": 0.0,
+      "block_rate_pct": 22.35,
+      "gmv_retained_pct": 66.42,
+      "bad_orders_blocked_pct": 41.1,
+      "fulfilled_defect_rate_pct": 16.28
+    },
+    {
+      "policy": "ml_flat_threshold",
+      "total_net_profit_usd": 643528.18,
+      "profit_lift_vs_approve_all_usd": 474662.66,
+      "profit_lift_pct": 281.09,
+      "avg_profit_per_order_usd": 5.2231,
+      "approve_rate_pct": 81.71,
+      "mitigate_rate_pct": 0.0,
+      "block_rate_pct": 18.29,
+      "gmv_retained_pct": 66.9,
+      "bad_orders_blocked_pct": 37.25,
+      "fulfilled_defect_rate_pct": 16.48
+    },
+    {
+      "policy": "ev_optimal_2tier",
+      "total_net_profit_usd": 659280.23,
+      "profit_lift_vs_approve_all_usd": 490414.71,
+      "profit_lift_pct": 290.42,
+      "avg_profit_per_order_usd": 5.351,
+      "approve_rate_pct": 69.59,
+      "mitigate_rate_pct": 0.0,
+      "block_rate_pct": 30.41,
+      "gmv_retained_pct": 66.83,
+      "bad_orders_blocked_pct": 51.86,
+      "fulfilled_defect_rate_pct": 14.85
+    },
+    {
+      "policy": "ev_optimal_3tier",
+      "total_net_profit_usd": 959665.89,
+      "profit_lift_vs_approve_all_usd": 790800.38,
+      "profit_lift_pct": 468.3,
+      "avg_profit_per_order_usd": 7.789,
+      "approve_rate_pct": 48.99,
+      "mitigate_rate_pct": 26.5,
+      "block_rate_pct": 24.51,
+      "gmv_retained_pct": 81.03,
+      "bad_orders_blocked_pct": 41.63,
+      "fulfilled_defect_rate_pct": 16.59
+    }
+  ]
+}

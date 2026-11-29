@@ -11,4 +11,6 @@ flowchart TD
     STEP0_4_TEMPORAL_SPLIT --> STEP1_1_FEATURES
     STEP1_2_RISK_MODEL["step1_2_risk_model: Calibrated LightGBM Risk Model & Benchmark"]
     STEP1_1_FEATURES --> STEP1_2_RISK_MODEL
+    STEP2_1_DECISION_ENGINE["step2_1_decision_engine: Risk-Adjusted Decision Engine & 2023 Policy Backtest"]
+    STEP1_2_RISK_MODEL --> STEP2_1_DECISION_ENGINE
 ```
