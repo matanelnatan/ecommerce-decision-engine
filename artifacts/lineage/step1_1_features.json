@@ -1,0 +1,21 @@
+{
+  "step_id": "step1_1_features",
+  "step_name": "Point-in-Time Causal Feature Engineering",
+  "recorded_at_utc": "2026-11-29T16:18:58.686592+00:00",
+  "inputs": {
+    "dataset_base_parquet": "Appliances_dataset_base.parquet",
+    "meta_parquet": "meta_Appliances.parquet"
+  },
+  "outputs": {
+    "features_parquet": "Appliances_features.parquet",
+    "feature_schema_json": "Appliances_feature_schema.json"
+  },
+  "metrics": {
+    "total_rows": 1956834,
+    "feature_count": 37,
+    "avg_prod_90d_reviews": 55.1,
+    "avg_prod_prior_neg_pct": 12.99,
+    "avg_cat_90d_neg_pct": 15.41,
+    "parquet_size_mb": 264.5
+  }
+}
