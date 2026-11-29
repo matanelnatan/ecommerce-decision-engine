@@ -175,7 +175,7 @@ class DecisionService:
 
     def predict_from_features(self, X: pd.DataFrame) -> np.ndarray:
         """Score exact feature matrix with LightGBM + calibrator (zero training-serving skew)."""
-        X_aligned = X[self.feature_columns]
+        X_aligned = X[self.feature_columns].to_numpy(dtype=np.float32)
         if hasattr(self.gbm_model, "predict_proba"):
             raw = self.gbm_model.predict_proba(X_aligned)[:, 1]
         else:
@@ -188,7 +188,8 @@ class DecisionService:
         if self.calibrator is None:
             probs = raw_arr
         elif hasattr(self.calibrator, "predict_proba"):
-            probs = self.calibrator.predict_proba(raw_arr.reshape(-1, 1))[:, 1]
+            cal_out = np.asarray(self.calibrator.predict_proba(raw_arr), dtype=np.float64)
+            probs = cal_out[:, 1] if cal_out.ndim == 2 else cal_out
         elif hasattr(self.calibrator, "predict"):
             probs = self.calibrator.predict(raw_arr)
         elif hasattr(self.calibrator, "transform"):
