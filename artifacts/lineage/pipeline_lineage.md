@@ -13,4 +13,6 @@ flowchart TD
     STEP1_1_FEATURES --> STEP1_2_RISK_MODEL
     STEP2_1_DECISION_ENGINE["step2_1_decision_engine: Risk-Adjusted Decision Engine & 2023 Policy Backtest"]
     STEP1_2_RISK_MODEL --> STEP2_1_DECISION_ENGINE
+    STEP2_2_SENSITIVITY_DIAGNOSTICS["step2_2_sensitivity_diagnostics: Economic Stress-Testing, Bootstrap CI & Slice Diagnostics"]
+    STEP2_1_DECISION_ENGINE --> STEP2_2_SENSITIVITY_DIAGNOSTICS
 ```

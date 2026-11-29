@@ -1,0 +1,18 @@
+{
+  "step_id": "step2_2_sensitivity_diagnostics",
+  "step_name": "Economic Stress-Testing, Bootstrap CI & Slice Diagnostics",
+  "recorded_at_utc": "2026-11-29T16:38:49.008435+00:00",
+  "inputs": {
+    "test_decisions_parquet": "Appliances_test_decisions.parquet"
+  },
+  "outputs": {
+    "diagnostics_report": "Appliances_phase2_diagnostics.json"
+  },
+  "metrics": {
+    "scenarios_tested": 12,
+    "ev2_stress_win_rate": 1.0,
+    "ev2_lift_ci95_low_usd": 446621.76,
+    "ev2_lift_ci95_high_usd": 533338.21,
+    "stores_flagged_watchlist": 15
+  }
+}

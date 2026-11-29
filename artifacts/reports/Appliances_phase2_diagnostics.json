@@ -1,0 +1,567 @@
+{
+  "category": "Appliances",
+  "generated_at_utc": "2026-11-29T16:38:49.007354+00:00",
+  "bootstrap_95_ci": {
+    "ev2_lift_vs_approve_all": {
+      "point_estimate_usd": 490414.71,
+      "ci_95_low_usd": 446621.76,
+      "ci_95_high_usd": 533338.21
+    },
+    "ev3_lift_vs_approve_all": {
+      "point_estimate_usd": 790800.38,
+      "ci_95_low_usd": 748408.17,
+      "ci_95_high_usd": 828074.48
+    },
+    "ev2_lift_vs_ml_flat": {
+      "point_estimate_usd": 15752.05,
+      "ci_95_low_usd": 5796.76,
+      "ci_95_high_usd": 25863.15
+    }
+  },
+  "sensitivity_summary": {
+    "scenarios_tested": 12,
+    "ev2_positive_lift_rate": 1.0,
+    "ev3_positive_lift_rate": 1.0,
+    "min_ev2_lift_usd": 197013.19,
+    "max_ev2_lift_usd": 880312.77
+  },
+  "sensitivity_grid": [
+    {
+      "scenario": "base_case",
+      "params": {
+        "margin_rate": 0.3,
+        "return_loss_rate": 0.55,
+        "fixed_return_cost": 8.0,
+        "mitigation_cost": 2.5,
+        "mitigation_effectiveness": 0.35
+      },
+      "approve_all_profit_usd": 168865.52,
+      "ev2_profit_usd": 659280.23,
+      "ev2_lift_usd": 490414.71,
+      "ev3_profit_usd": 959665.89,
+      "ev3_lift_usd": 790800.38,
+      "ev2_block_rate_pct": 30.41,
+      "ev3_mitigate_rate_pct": 26.5,
+      "ev3_block_rate_pct": 24.51
+    },
+    {
+      "scenario": "low_margin_20pct",
+      "params": {
+        "margin_rate": 0.2,
+        "return_loss_rate": 0.55,
+        "fixed_return_cost": 8.0,
+        "mitigation_cost": 2.5,
+        "mitigation_effectiveness": 0.35
+      },
+      "approve_all_profit_usd": -430242.01,
+      "ev2_profit_usd": 251356.95,
+      "ev2_lift_usd": 681598.96,
+      "ev3_profit_usd": 414673.99,
+      "ev3_lift_usd": 844916.0,
+      "ev2_block_rate_pct": 49.59,
+      "ev3_mitigate_rate_pct": 16.85,
+      "ev3_block_rate_pct": 44.55
+    },
+    {
+      "scenario": "high_margin_40pct",
+      "params": {
+        "margin_rate": 0.4,
+        "return_loss_rate": 0.55,
+        "fixed_return_cost": 8.0,
+        "mitigation_cost": 2.5,
+        "mitigation_effectiveness": 0.35
+      },
+      "approve_all_profit_usd": 767973.04,
+      "ev2_profit_usd": 1135097.55,
+      "ev2_lift_usd": 367124.51,
+      "ev3_profit_usd": 1560858.09,
+      "ev3_lift_usd": 792885.05,
+      "ev2_block_rate_pct": 19.74,
+      "ev3_mitigate_rate_pct": 33.92,
+      "ev3_block_rate_pct": 13.9
+    },
+    {
+      "scenario": "low_fixed_return_4usd",
+      "params": {
+        "margin_rate": 0.3,
+        "return_loss_rate": 0.55,
+        "fixed_return_cost": 4.0,
+        "mitigation_cost": 2.5,
+        "mitigation_effectiveness": 0.35
+      },
+      "approve_all_profit_usd": 274629.52,
+      "ev2_profit_usd": 710951.05,
+      "ev2_lift_usd": 436321.53,
+      "ev3_profit_usd": 1012121.53,
+      "ev3_lift_usd": 737492.02,
+      "ev2_block_rate_pct": 22.14,
+      "ev3_mitigate_rate_pct": 26.38,
+      "ev3_block_rate_pct": 16.44
+    },
+    {
+      "scenario": "high_fixed_return_12usd",
+      "params": {
+        "margin_rate": 0.3,
+        "return_loss_rate": 0.55,
+        "fixed_return_cost": 12.0,
+        "mitigation_cost": 2.5,
+        "mitigation_effectiveness": 0.35
+      },
+      "approve_all_profit_usd": 63101.52,
+      "ev2_profit_usd": 611473.83,
+      "ev2_lift_usd": 548372.32,
+      "ev3_profit_usd": 911399.03,
+      "ev3_lift_usd": 848297.51,
+      "ev2_block_rate_pct": 37.61,
+      "ev3_mitigate_rate_pct": 26.8,
+      "ev3_block_rate_pct": 31.34
+    },
+    {
+      "scenario": "mild_return_loss_35pct",
+      "params": {
+        "margin_rate": 0.3,
+        "return_loss_rate": 0.35,
+        "fixed_return_cost": 8.0,
+        "mitigation_cost": 2.5,
+        "mitigation_effectiveness": 0.35
+      },
+      "approve_all_profit_usd": 684112.45,
+      "ev2_profit_usd": 910475.03,
+      "ev2_lift_usd": 226362.58,
+      "ev3_profit_usd": 1196452.03,
+      "ev3_lift_usd": 512339.58,
+      "ev2_block_rate_pct": 20.87,
+      "ev3_mitigate_rate_pct": 26.62,
+      "ev3_block_rate_pct": 16.66
+    },
+    {
+      "scenario": "severe_return_loss_70pct",
+      "params": {
+        "margin_rate": 0.3,
+        "return_loss_rate": 0.7,
+        "fixed_return_cost": 8.0,
+        "mitigation_cost": 2.5,
+        "mitigation_effectiveness": 0.35
+      },
+      "approve_all_profit_usd": -217569.68,
+      "ev2_profit_usd": 504495.71,
+      "ev2_lift_usd": 722065.39,
+      "ev3_profit_usd": 799892.13,
+      "ev3_lift_usd": 1017461.81,
+      "ev2_block_rate_pct": 37.06,
+      "ev3_mitigate_rate_pct": 25.77,
+      "ev3_block_rate_pct": 30.26
+    },
+    {
+      "scenario": "weak_mitigation_15pct",
+      "params": {
+        "margin_rate": 0.3,
+        "return_loss_rate": 0.55,
+        "fixed_return_cost": 8.0,
+        "mitigation_cost": 2.5,
+        "mitigation_effectiveness": 0.15
+      },
+      "approve_all_profit_usd": 168865.52,
+      "ev2_profit_usd": 659280.23,
+      "ev2_lift_usd": 490414.71,
+      "ev3_profit_usd": 737064.43,
+      "ev3_lift_usd": 568198.91,
+      "ev2_block_rate_pct": 30.41,
+      "ev3_mitigate_rate_pct": 12.3,
+      "ev3_block_rate_pct": 29.24
+    },
+    {
+      "scenario": "strong_mitigation_50pct",
+      "params": {
+        "margin_rate": 0.3,
+        "return_loss_rate": 0.55,
+        "fixed_return_cost": 8.0,
+        "mitigation_cost": 2.5,
+        "mitigation_effectiveness": 0.5
+      },
+      "approve_all_profit_usd": 168865.52,
+      "ev2_profit_usd": 659280.23,
+      "ev2_lift_usd": 490414.71,
+      "ev3_profit_usd": 1175455.37,
+      "ev3_lift_usd": 1006589.85,
+      "ev2_block_rate_pct": 30.41,
+      "ev3_mitigate_rate_pct": 41.08,
+      "ev3_block_rate_pct": 18.78
+    },
+    {
+      "scenario": "expensive_qa_5usd",
+      "params": {
+        "margin_rate": 0.3,
+        "return_loss_rate": 0.55,
+        "fixed_return_cost": 8.0,
+        "mitigation_cost": 5.0,
+        "mitigation_effectiveness": 0.35
+      },
+      "approve_all_profit_usd": 168865.52,
+      "ev2_profit_usd": 659280.23,
+      "ev2_lift_usd": 490414.71,
+      "ev3_profit_usd": 896839.82,
+      "ev3_lift_usd": 727974.31,
+      "ev2_block_rate_pct": 30.41,
+      "ev3_mitigate_rate_pct": 15.81,
+      "ev3_block_rate_pct": 26.86
+    },
+    {
+      "scenario": "worst_case_stress",
+      "params": {
+        "margin_rate": 0.22,
+        "return_loss_rate": 0.65,
+        "fixed_return_cost": 10.0,
+        "mitigation_cost": 4.0,
+        "mitigation_effectiveness": 0.2
+      },
+      "approve_all_profit_usd": -620925.97,
+      "ev2_profit_usd": 259386.8,
+      "ev2_lift_usd": 880312.77,
+      "ev3_profit_usd": 295168.77,
+      "ev3_lift_usd": 916094.74,
+      "ev2_block_rate_pct": 54.65,
+      "ev3_mitigate_rate_pct": 7.02,
+      "ev3_block_rate_pct": 53.43
+    },
+    {
+      "scenario": "favorable_ops_stress",
+      "params": {
+        "margin_rate": 0.38,
+        "return_loss_rate": 0.4,
+        "fixed_return_cost": 5.0,
+        "mitigation_cost": 1.5,
+        "mitigation_effectiveness": 0.45
+      },
+      "approve_all_profit_usd": 1113909.74,
+      "ev2_profit_usd": 1310922.92,
+      "ev2_lift_usd": 197013.19,
+      "ev3_profit_usd": 1924557.64,
+      "ev3_lift_usd": 810647.9,
+      "ev2_block_rate_pct": 10.78,
+      "ev3_mitigate_rate_pct": 58.73,
+      "ev3_block_rate_pct": 3.78
+    }
+  ],
+  "price_tier_breakdown": [
+    {
+      "price_tier": "<$20",
+      "orders": 50154,
+      "gmv_usd": 658377.65,
+      "actual_defect_rate_pct": 18.11,
+      "mean_pred_risk_pct": 18.47,
+      "approve_all_profit_usd": 21541.36,
+      "ev2_profit_usd": 57330.91,
+      "ev2_lift_usd": 35789.55,
+      "ev3_profit_usd": 57330.91,
+      "ev3_lift_usd": 35789.55,
+      "ev3_approve_pct": 63.4,
+      "ev3_mitigate_pct": 0.0,
+      "ev3_block_pct": 36.6
+    },
+    {
+      "price_tier": "$20-$50",
+      "orders": 42389,
+      "gmv_usd": 1295286.97,
+      "actual_defect_rate_pct": 20.34,
+      "mean_pred_risk_pct": 20.04,
+      "approve_all_profit_usd": 94225.21,
+      "ev2_profit_usd": 136001.9,
+      "ev2_lift_usd": 41776.69,
+      "ev3_profit_usd": 141328.74,
+      "ev3_lift_usd": 47103.53,
+      "ev3_approve_pct": 63.6,
+      "ev3_mitigate_pct": 17.9,
+      "ev3_block_pct": 18.5
+    },
+    {
+      "price_tier": "$50-$150",
+      "orders": 17970,
+      "gmv_usd": 1578788.54,
+      "actual_defect_rate_pct": 27.73,
+      "mean_pred_risk_pct": 27.57,
+      "approve_all_profit_usd": 57241.71,
+      "ev2_profit_usd": 118420.79,
+      "ev2_lift_usd": 61179.09,
+      "ev3_profit_usd": 170971.56,
+      "ev3_lift_usd": 113729.85,
+      "ev3_approve_pct": 8.8,
+      "ev3_mitigate_pct": 76.9,
+      "ev3_block_pct": 14.3
+    },
+    {
+      "price_tier": "$150+",
+      "orders": 12695,
+      "gmv_usd": 5034856.76,
+      "actual_defect_rate_pct": 29.55,
+      "mean_pred_risk_pct": 28.53,
+      "approve_all_profit_usd": -4142.76,
+      "ev2_profit_usd": 347526.63,
+      "ev2_lift_usd": 351669.39,
+      "ev3_profit_usd": 590034.68,
+      "ev3_lift_usd": 594177.44,
+      "ev3_approve_pct": 0.1,
+      "ev3_mitigate_pct": 88.4,
+      "ev3_block_pct": 11.4
+    }
+  ],
+  "monthly_drift_2023": [
+    {
+      "month": "2023-01",
+      "orders": 29967,
+      "actual_defect_rate_pct": 19.11,
+      "mean_pred_risk_pct": 20.17,
+      "calibration_gap_pp": 1.07,
+      "approve_all_profit_usd": 81807.26,
+      "ev2_lift_usd": 91341.63,
+      "ev3_lift_usd": 156534.85
+    },
+    {
+      "month": "2023-02",
+      "orders": 24678,
+      "actual_defect_rate_pct": 21.0,
+      "mean_pred_risk_pct": 20.78,
+      "calibration_gap_pp": -0.22,
+      "approve_all_profit_usd": 32653.41,
+      "ev2_lift_usd": 93573.46,
+      "ev3_lift_usd": 148866.83
+    },
+    {
+      "month": "2023-03",
+      "orders": 28182,
+      "actual_defect_rate_pct": 20.17,
+      "mean_pred_risk_pct": 20.86,
+      "calibration_gap_pp": 0.69,
+      "approve_all_profit_usd": 79306.63,
+      "ev2_lift_usd": 94980.19,
+      "ev3_lift_usd": 158889.89
+    },
+    {
+      "month": "2023-04",
+      "orders": 16567,
+      "actual_defect_rate_pct": 22.88,
+      "mean_pred_risk_pct": 21.93,
+      "calibration_gap_pp": -0.95,
+      "approve_all_profit_usd": 4672.07,
+      "ev2_lift_usd": 78860.21,
+      "ev3_lift_usd": 122270.16
+    },
+    {
+      "month": "2023-05",
+      "orders": 9561,
+      "actual_defect_rate_pct": 25.71,
+      "mean_pred_risk_pct": 23.2,
+      "calibration_gap_pp": -2.51,
+      "approve_all_profit_usd": -15257.7,
+      "ev2_lift_usd": 54792.07,
+      "ev3_lift_usd": 81091.0
+    },
+    {
+      "month": "2023-06",
+      "orders": 6049,
+      "actual_defect_rate_pct": 27.1,
+      "mean_pred_risk_pct": 23.98,
+      "calibration_gap_pp": -3.11,
+      "approve_all_profit_usd": -9570.55,
+      "ev2_lift_usd": 34497.9,
+      "ev3_lift_usd": 55642.81
+    },
+    {
+      "month": "2023-07",
+      "orders": 4789,
+      "actual_defect_rate_pct": 25.52,
+      "mean_pred_risk_pct": 24.32,
+      "calibration_gap_pp": -1.19,
+      "approve_all_profit_usd": -10850.86,
+      "ev2_lift_usd": 23955.1,
+      "ev3_lift_usd": 39095.29
+    },
+    {
+      "month": "2023-08",
+      "orders": 3226,
+      "actual_defect_rate_pct": 21.61,
+      "mean_pred_risk_pct": 23.86,
+      "calibration_gap_pp": 2.26,
+      "approve_all_profit_usd": 7628.9,
+      "ev2_lift_usd": 16228.62,
+      "ev3_lift_usd": 26097.02
+    },
+    {
+      "month": "2023-09",
+      "orders": 189,
+      "actual_defect_rate_pct": 22.75,
+      "mean_pred_risk_pct": 24.52,
+      "calibration_gap_pp": 1.77,
+      "approve_all_profit_usd": -1523.65,
+      "ev2_lift_usd": 2185.52,
+      "ev3_lift_usd": 2312.54
+    }
+  ],
+  "store_risk_watchlist_top15": [
+    {
+      "store": "FREE VILLAGE",
+      "orders": 566,
+      "gmv_usd": 273680.22,
+      "actual_defect_rate_pct": 41.34,
+      "mean_pred_risk_pct": 44.93,
+      "ev2_block_rate_pct": 62.2,
+      "approve_all_profit_usd": -55887.0,
+      "ev2_lift_usd": 59883.74,
+      "ev3_lift_usd": 61074.38
+    },
+    {
+      "store": "GE",
+      "orders": 2316,
+      "gmv_usd": 220853.11,
+      "actual_defect_rate_pct": 26.73,
+      "mean_pred_risk_pct": 26.63,
+      "ev2_block_rate_pct": 37.7,
+      "approve_all_profit_usd": -21848.99,
+      "ev2_lift_usd": 29898.05,
+      "ev3_lift_usd": 34976.02
+    },
+    {
+      "store": "FRIGIDAIRE",
+      "orders": 2099,
+      "gmv_usd": 310106.28,
+      "actual_defect_rate_pct": 26.06,
+      "mean_pred_risk_pct": 27.68,
+      "ev2_block_rate_pct": 35.9,
+      "approve_all_profit_usd": -4614.23,
+      "ev2_lift_usd": 19135.61,
+      "ev3_lift_usd": 33105.38
+    },
+    {
+      "store": "LG",
+      "orders": 1161,
+      "gmv_usd": 132777.27,
+      "actual_defect_rate_pct": 18.69,
+      "mean_pred_risk_pct": 19.49,
+      "ev2_block_rate_pct": 20.8,
+      "approve_all_profit_usd": -10188.96,
+      "ev2_lift_usd": 18223.15,
+      "ev3_lift_usd": 21629.21
+    },
+    {
+      "store": "GE PROFILE",
+      "orders": 536,
+      "gmv_usd": 222609.8,
+      "actual_defect_rate_pct": 51.12,
+      "mean_pred_risk_pct": 59.19,
+      "ev2_block_rate_pct": 99.3,
+      "approve_all_profit_usd": -14812.6,
+      "ev2_lift_usd": 14824.11,
+      "ev3_lift_usd": 30113.81
+    },
+    {
+      "store": "SAMSUNG",
+      "orders": 1137,
+      "gmv_usd": 137768.89,
+      "actual_defect_rate_pct": 27.0,
+      "mean_pred_risk_pct": 24.3,
+      "ev2_block_rate_pct": 15.8,
+      "approve_all_profit_usd": -7957.22,
+      "ev2_lift_usd": 14627.32,
+      "ev3_lift_usd": 20601.14
+    },
+    {
+      "store": "Gevi Household",
+      "orders": 327,
+      "gmv_usd": 129229.37,
+      "actual_defect_rate_pct": 40.37,
+      "mean_pred_risk_pct": 44.42,
+      "ev2_block_rate_pct": 74.3,
+      "approve_all_profit_usd": -6798.83,
+      "ev2_lift_usd": 12411.9,
+      "ev3_lift_usd": 13256.53
+    },
+    {
+      "store": "Thereye",
+      "orders": 349,
+      "gmv_usd": 138916.51,
+      "actual_defect_rate_pct": 36.1,
+      "mean_pred_risk_pct": 30.36,
+      "ev2_block_rate_pct": 25.5,
+      "approve_all_profit_usd": -2001.98,
+      "ev2_lift_usd": 10211.76,
+      "ev3_lift_usd": 17126.17
+    },
+    {
+      "store": "Galanz",
+      "orders": 125,
+      "gmv_usd": 67627.75,
+      "actual_defect_rate_pct": 51.2,
+      "mean_pred_risk_pct": 40.95,
+      "ev2_block_rate_pct": 63.2,
+      "approve_all_profit_usd": -8714.41,
+      "ev2_lift_usd": 7503.75,
+      "ev3_lift_usd": 11269.39
+    },
+    {
+      "store": "Kenmore",
+      "orders": 482,
+      "gmv_usd": 53321.14,
+      "actual_defect_rate_pct": 34.44,
+      "mean_pred_risk_pct": 30.74,
+      "ev2_block_rate_pct": 58.9,
+      "approve_all_profit_usd": -5647.29,
+      "ev2_lift_usd": 7188.94,
+      "ev3_lift_usd": 9228.91
+    },
+    {
+      "store": "Igloo",
+      "orders": 316,
+      "gmv_usd": 42771.04,
+      "actual_defect_rate_pct": 51.9,
+      "mean_pred_risk_pct": 50.85,
+      "ev2_block_rate_pct": 96.5,
+      "approve_all_profit_usd": -6800.33,
+      "ev2_lift_usd": 7110.52,
+      "ev3_lift_usd": 7278.94
+    },
+    {
+      "store": "NewAir",
+      "orders": 220,
+      "gmv_usd": 80173.38,
+      "actual_defect_rate_pct": 38.64,
+      "mean_pred_risk_pct": 37.35,
+      "ev2_block_rate_pct": 43.2,
+      "approve_all_profit_usd": -1122.61,
+      "ev2_lift_usd": 6000.25,
+      "ev3_lift_usd": 8927.82
+    },
+    {
+      "store": "Kismile",
+      "orders": 188,
+      "gmv_usd": 45489.08,
+      "actual_defect_rate_pct": 42.55,
+      "mean_pred_risk_pct": 44.78,
+      "ev2_block_rate_pct": 76.1,
+      "approve_all_profit_usd": -1159.99,
+      "ev2_lift_usd": 4950.15,
+      "ev3_lift_usd": 5198.73
+    },
+    {
+      "store": "COSMO",
+      "orders": 294,
+      "gmv_usd": 89879.54,
+      "actual_defect_rate_pct": 22.11,
+      "mean_pred_risk_pct": 23.25,
+      "ev2_block_rate_pct": 11.6,
+      "approve_all_profit_usd": -1709.8,
+      "ev2_lift_usd": 4914.09,
+      "ev3_lift_usd": 8166.75
+    },
+    {
+      "store": "Whirlpool",
+      "orders": 1263,
+      "gmv_usd": 73949.01,
+      "actual_defect_rate_pct": 12.19,
+      "mean_pred_risk_pct": 14.65,
+      "ev2_block_rate_pct": 7.7,
+      "approve_all_profit_usd": 8077.07,
+      "ev2_lift_usd": 4222.46,
+      "ev3_lift_usd": 4832.1
+    }
+  ]
+}
