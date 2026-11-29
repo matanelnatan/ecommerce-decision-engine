@@ -10,6 +10,13 @@ Predicts calibrated post-purchase defect risk and selects the EV-optimal fulfill
 | :---: | :---: |
 | ![Portfolio Policy & Capacity Frontier](docs/images/dashboard_frontier.png) | ![Real-Time Order Decision Inspector](docs/images/dashboard_inspector.png) |
 
+### Interactive Policy & Decision Walkthrough
+
+
+https://github.com/user-attachments/assets/b6b18174-d895-45a5-9110-59ad9ec359d2
+
+
+
 ## Key Results (2023 Blind Test - 123,208 Orders | $8.57M GMV)
 
 | Policy | Net Profit ($) | Lift vs. Approve-All | GMV Retained | Fulfilled Defect Rate |
