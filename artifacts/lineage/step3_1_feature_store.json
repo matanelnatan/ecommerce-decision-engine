@@ -1,0 +1,18 @@
+{
+  "step_id": "step3_1_feature_store",
+  "step_name": "Build Production Feature Store Snapshot for Real-Time Scoring",
+  "recorded_at_utc": "2026-11-29T17:03:28.980218+00:00",
+  "inputs": {
+    "features": "Appliances_features.parquet",
+    "model_bundle": "Appliances_risk_model_bundle.joblib"
+  },
+  "outputs": {
+    "feature_store": "Appliances_feature_store.parquet",
+    "feature_store_meta": "Appliances_feature_store_meta.json"
+  },
+  "metrics": {
+    "unique_products": 94319,
+    "unique_stores": 13166,
+    "global_median_price_usd": 22.99
+  }
+}

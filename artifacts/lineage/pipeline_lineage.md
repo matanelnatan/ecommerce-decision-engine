@@ -17,4 +17,6 @@ flowchart TD
     STEP2_1_DECISION_ENGINE --> STEP2_2_SENSITIVITY_DIAGNOSTICS
     STEP2_3_HARDENING_AUDIT["step2_3_hardening_audit: Operational Constraints, Price Observability & Brand Governance Audit"]
     STEP2_2_SENSITIVITY_DIAGNOSTICS --> STEP2_3_HARDENING_AUDIT
+    STEP3_1_FEATURE_STORE["step3_1_feature_store: Build Production Feature Store Snapshot for Real-Time Scoring<br/>Products: 94,319"]
+    STEP2_3_HARDENING_AUDIT --> STEP3_1_FEATURE_STORE
 ```
