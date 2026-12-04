@@ -19,8 +19,10 @@ https://github.com/user-attachments/assets/b6b18174-d895-45a5-9110-59ad9ec359d2
 | **Approve-All (Status Quo)** | $168,866 | $0 | 100.0% | 21.46% |
 | **Heuristic Prior Cutoff** | $570,172 | +$401,307 | 66.4% | 16.28% |
 | **Flat ML Probability Cutoff** | $643,528 | +$474,663 | 66.9% | 16.48% |
-| **EV-Optimal 2-Tier** | **$659,280** | **+$490,415** *(95% CI: +$447K..+$533K)* | 66.8% | **14.85%** |
-| **Hardened EV 3-Tier (10% QA Cap + Churn)** | **$789,060** | **+$620,194** *(95.6% of uncapped max)* | **79.7%** | 16.42% |
+| **EV-Optimal 2-Tier (No Churn Penalty)** | **$659,280** | **+$490,415** *(95% CI: +$447K..+$533K)* | 66.8% | **14.85%** |
+| **Hardened EV 3-Tier (10% QA Cap + Churn)** | **$789,059** | **+$620,194** *(95.6% of uncapped max)* | **79.7%** | 16.42% |
+
+> *Note: Under the hardened 5% false-block churn penalty shown in the dashboard and showcase deck, 2-Tier EV net profit is **$595,020** (+$426,154 lift).*
 
 ## Highlights
 - **Strict Point-in-Time Causality:** 37 causal features engineered in DuckDB & Parquet using strictly past timestamps (`review_ts < t`) with zero static catalog leakage.
