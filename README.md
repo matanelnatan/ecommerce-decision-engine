@@ -34,8 +34,7 @@ https://github.com/user-attachments/assets/b6b18174-d895-45a5-9110-59ad9ec359d2
 ## Real-Time Serving Example (`POST /v1/decide`)
 
 ```bash
-curl -X POST "[http://127.0.0.1:8000/v1/decide](http://127.0.0.1:8000/v1/decide)" \
-  -H "Content-Type: application/json" \
+curl -X POST "[http://127.0.0.1:8000/v1/decide](http://127.0.0.1:8000/v1/decide)" \  -H "Content-Type: application/json" \
   -d '{"parent_asin": "B09VTZ54J7", "order_price": 106.93, "qa_capacity_cap": 0.10}'
 ```
 
