@@ -9,8 +9,14 @@ Predicts calibrated post-purchase defect risk and selects the EV-optimal fulfill
 | :---: | :---: |
 | ![Portfolio Policy & Capacity Frontier](docs/images/dashboard_frontier.png) | ![Real-Time Order Decision Inspector](docs/images/dashboard_inspector.png) |
 
-### Live Interactive Walkthrough (32s)
-https://github.com/user-attachments/assets/b6b18174-d895-45a5-9110-59ad9ec359d2
+### Live Interactive Walkthrough (18s)
+https://github.com/user-attachments/assets/f37c9c2b-4349-42a6-aaea-a7c1cebaf745
+
+
+
+
+
+
 
 ## Key Results (2023 Blind Test - 123,208 Orders | $8.57M GMV)
 
